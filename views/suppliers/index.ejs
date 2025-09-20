@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<div class="card p-4">
+  <div class="d-flex justify-content-between mb-3">
+    <h2 class="fw-bold text-primary">Suppliers</h2>
+    <a href="/suppliers/new" class="btn btn-success">➕ Add Supplier</a>
+  </div>
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr><th>Name</th><th>Phone</th><th>Address</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% suppliers.forEach(s => { %>
+        <tr>
+          <td><%= s.name %></td>
+          <td><%= s.phone %></td>
+          <td><%= s.address %></td>
+          <td>
+            <a href="/suppliers/<%= s._id %>/edit" class="btn btn-warning btn-sm">✏️</a>
+            <form method="POST" action="/suppliers/<%= s._id %>?_method=DELETE" style="display:inline;">
+              <button class="btn btn-danger btn-sm">🗑</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/footer') %>
